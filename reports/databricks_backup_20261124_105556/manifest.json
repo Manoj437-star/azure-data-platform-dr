@@ -1,0 +1,16 @@
+{
+  "metadata_version": "1.0.0",
+  "export_timestamp_utc": "2026-11-24T10:55:44.399830+00:00",
+  "source_workspace": "https://adb-7405607615321980.0.azuredatabricks.net",
+  "execution_mode": "LiveAzure",
+  "target_storage": {
+    "account": "stgdataplatformeastus",
+    "container": "dr-metadata-backups",
+    "base_path": "databricks/unity-catalog/"
+  },
+  "counts": {
+    "catalogs": 0,
+    "cluster_policies": 0,
+    "jobs": 0
+  }
+}

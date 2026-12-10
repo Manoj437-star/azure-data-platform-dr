@@ -1,0 +1,197 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string",
+      "defaultValue": "eastus"
+    },
+    "actionGroupName": {
+      "type": "string",
+      "defaultValue": "ag-dataplatform-dr-ops"
+    },
+    "actionGroupShortName": {
+      "type": "string",
+      "defaultValue": "DROpsAlerts"
+    },
+    "alertEmailAddress": {
+      "type": "string",
+      "defaultValue": "dataops-oncall@enterprise.com"
+    },
+    "teamsWebhookUrl": {
+      "type": "string",
+      "defaultValue": "https://outlook.office.com/webhook/placeholder-teams-webhook-url"
+    },
+    "pagerdutyWebhookUrl": {
+      "type": "string",
+      "defaultValue": "https://events.pagerduty.com/integration/placeholder-integration-key/enqueue"
+    },
+    "synapseWorkspaceName": {
+      "type": "string",
+      "defaultValue": "syn-prod-eastus-01"
+    },
+    "sqlPoolName": {
+      "type": "string",
+      "defaultValue": "sqldw_prod"
+    },
+    "storageAccountName": {
+      "type": "string",
+      "defaultValue": "stgdataplatformeastus"
+    },
+    "logAnalyticsWorkspaceId": {
+      "type": "string",
+      "defaultValue": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dataplatform-prod-eastus/providers/Microsoft.OperationalInsights/workspaces/law-dataplatform-prod"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Insights/actionGroups",
+      "apiVersion": "2023-01-01",
+      "name": "[parameters('actionGroupName')]",
+      "location": "Global",
+      "properties": {
+        "groupShortName": "[parameters('actionGroupShortName')]",
+        "enabled": true,
+        "emailReceivers": [
+          {
+            "name": "DataOpsOnCall",
+            "emailAddress": "[parameters('alertEmailAddress')]",
+            "useCommonAlertSchema": true
+          }
+        ],
+        "webhookReceivers": [
+          {
+            "name": "TeamsDRAlertChannel",
+            "serviceUri": "[parameters('teamsWebhookUrl')]",
+            "useCommonAlertSchema": true
+          },
+          {
+            "name": "PagerDutyIncidentBridge",
+            "serviceUri": "[parameters('pagerdutyWebhookUrl')]",
+            "useCommonAlertSchema": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Insights/metricAlerts",
+      "apiVersion": "2018-03-01",
+      "name": "alert-synapse-dwu-high",
+      "location": "Global",
+      "dependsOn": [
+        "[resourceId('Microsoft.Insights/actionGroups', parameters('actionGroupName'))]"
+      ],
+      "properties": {
+        "description": "Fires when Synapse Dedicated SQL Pool DWU consumption exceeds 90% for 15 minutes.",
+        "severity": 2,
+        "enabled": true,
+        "scopes": [
+          "[resourceId('Microsoft.Synapse/workspaces/sqlPools', parameters('synapseWorkspaceName'), parameters('sqlPoolName'))]"
+        ],
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT15M",
+        "criteria": {
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
+          "allOf": [
+            {
+              "name": "HighDwuMetric",
+              "metricNamespace": "Microsoft.Synapse/workspaces/sqlPools",
+              "metricName": "dwu_consumption_percent",
+              "operator": "GreaterThan",
+              "threshold": 90,
+              "timeAggregation": "Average",
+              "criterionType": "StaticThresholdCriterion"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "actionGroupId": "[resourceId('Microsoft.Insights/actionGroups', parameters('actionGroupName'))]"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Insights/scheduledQueryRules",
+      "apiVersion": "2023-03-15-preview",
+      "name": "alert-adls-georeplication-lag",
+      "location": "[parameters('location')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Insights/actionGroups', parameters('actionGroupName'))]"
+      ],
+      "properties": {
+        "description": "Fires when ADLS Gen2 RA-GRS geo-replication exhibits errors or lag.",
+        "severity": 1,
+        "enabled": true,
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT15M",
+        "scopes": [
+          "[parameters('logAnalyticsWorkspaceId')]"
+        ],
+        "criteria": {
+          "allOf": [
+            {
+              "query": "[concat('StorageBlobLogs | where TimeGenerated > ago(15m) | where AccountName =~ ''', parameters('storageAccountName'), ''' | where StatusCode >= 500 or ResponseMd5Checksum != RequestMd5Checksum | summarize FailureCount = count() by AccountName | where FailureCount > 5')]",
+              "timeAggregation": "Count",
+              "operator": "GreaterThan",
+              "threshold": 5,
+              "failingPeriods": {
+                "numberOfEvaluationPeriods": 1,
+                "minFailingPeriodsToAlert": 1
+              }
+            }
+          ]
+        },
+        "actions": {
+          "actionGroups": [
+            "[resourceId('Microsoft.Insights/actionGroups', parameters('actionGroupName'))]"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Insights/scheduledQueryRules",
+      "apiVersion": "2023-03-15-preview",
+      "name": "alert-databricks-job-failure",
+      "location": "[parameters('location')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Insights/actionGroups', parameters('actionGroupName'))]"
+      ],
+      "properties": {
+        "description": "Fires immediately when an Azure Databricks production workflow terminates with failure.",
+        "severity": 1,
+        "enabled": true,
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT10M",
+        "scopes": [
+          "[parameters('logAnalyticsWorkspaceId')]"
+        ],
+        "criteria": {
+          "allOf": [
+            {
+              "query": "DatabricksJobs | where TimeGenerated > ago(10m) | where ActionName in ('runFailed', 'runTimedOut') | extend JobName = tostring(parse_json(RequestParams).job_name) | summarize FailedRuns = count() by JobName, ActionName | where FailedRuns > 0",
+              "timeAggregation": "Count",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "failingPeriods": {
+                "numberOfEvaluationPeriods": 1,
+                "minFailingPeriodsToAlert": 1
+              }
+            }
+          ]
+        },
+        "actions": {
+          "actionGroups": [
+            "[resourceId('Microsoft.Insights/actionGroups', parameters('actionGroupName'))]"
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "actionGroupId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Insights/actionGroups', parameters('actionGroupName'))]"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "policy_id": "POL-ETL-STANDARD-01",
+    "name": "Standard-DataEngineering-Policy",
+    "definition": "{\"spark_version\": {\"type\": \"fixed\", \"value\": \"14.3.x-scala2.12\"}, \"node_type_id\": {\"type\": \"allowlist\", \"values\": [\"Standard_D4ds_v5\", \"Standard_D8ds_v5\"]}, \"autoscale.min_workers\": {\"type\": \"fixed\", \"value\": 2}, \"autoscale.max_workers\": {\"type\": \"range\", \"maxValue\": 16}, \"autotermination_minutes\": {\"type\": \"fixed\", \"value\": 30}}"
+  },
+  {
+    "policy_id": "POL-ML-SINGLE-02",
+    "name": "SingleNode-ML-Policy",
+    "definition": "{\"spark_version\": {\"type\": \"fixed\", \"value\": \"14.3.x-cpu-ml-scala2.12\"}, \"spark_conf.spark.databricks.cluster.profile\": {\"type\": \"fixed\", \"value\": \"singleNode\"}, \"autotermination_minutes\": {\"type\": \"fixed\", \"value\": 20}}"
+  }
+]

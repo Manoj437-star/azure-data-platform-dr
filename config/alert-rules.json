@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "actionGroups": [
+    {
+      "name": "ag-dataplatform-dr-ops",
+      "shortName": "DROpsAlerts",
+      "resourceGroup": "rg-dataplatform-prod-eastus",
+      "receivers": {
+        "email": [
+          {
+            "name": "DataOpsOnCall",
+            "emailAddress": "dataops-oncall@enterprise.com",
+            "useCommonAlertSchema": true
+          }
+        ],
+        "webhook": [
+          {
+            "name": "TeamsDRChannel",
+            "serviceUri": "https://outlook.office.com/webhook/placeholder-teams-webhook-url",
+            "useCommonAlertSchema": true
+          }
+        ]
+      }
+    }
+  ],
+  "alertRules": [
+    {
+      "id": "alert-synapse-dwu-high",
+      "name": "Synapse-DedicatedSqlPool-DWU-Exceeds-90Percent",
+      "description": "Fires when Synapse Dedicated SQL Pool DWU utilization exceeds 90% for 15 minutes, indicating potential resource exhaustion or hung queries prior to or during DR failover.",
+      "severity": 2,
+      "enabled": true,
+      "targetResourceType": "Microsoft.Synapse/workspaces/sqlPools",
+      "evaluationFrequency": "PT5M",
+      "windowSize": "PT15M",
+      "criteria": {
+        "metricNamespace": "Microsoft.Synapse/workspaces/sqlPools",
+        "metricName": "dwu_consumption_percent",
+        "operator": "GreaterThan",
+        "threshold": 90.0,
+        "timeAggregation": "Average"
+      },
+      "actionGroupName": "ag-dataplatform-dr-ops"
+    },
+    {
+      "id": "alert-adls-georeplication-lag",
+      "name": "ADLS-Gen2-GeoReplication-Lag-Exceeds-Threshold",
+      "description": "Fires when Azure Storage RA-GRS geo-replication lag between East US (primary) and West US (secondary) exceeds 15 minutes or replication is degraded, violating the RPO target.",
+      "severity": 1,
+      "enabled": true,
+      "targetResourceType": "Microsoft.Storage/storageAccounts",
+      "evaluationFrequency": "PT5M",
+      "windowSize": "PT15M",
+      "criteria": {
+        "queryType": "LogAnalytics",
+        "query": "StorageBlobLogs\n| where TimeGenerated > ago(15m)\n| where StatusCode >= 500 or ResponseMd5Checksum != RequestMd5Checksum\n| summarize FailureCount = count() by AccountName\n| where FailureCount > 5",
+        "operator": "GreaterThan",
+        "threshold": 5,
+        "timeAggregation": "Count"
+      },
+      "secondaryCriteria": {
+        "metricNamespace": "Microsoft.Storage/storageAccounts",
+        "metricName": "SuccessE2ELatency",
+        "operator": "GreaterThan",
+        "threshold": 3000,
+        "timeAggregation": "Average"
+      },
+      "actionGroupName": "ag-dataplatform-dr-ops"
+    },
+    {
+      "id": "alert-databricks-job-failure",
+      "name": "Databricks-Production-Job-Failure-Detected",
+      "description": "Fires immediately when an Azure Databricks production pipeline job or metadata export job terminates in a FAILED or INTERNAL_ERROR state.",
+      "severity": 1,
+      "enabled": true,
+      "targetResourceType": "Microsoft.Databricks/workspaces",
+      "evaluationFrequency": "PT5M",
+      "windowSize": "PT10M",
+      "criteria": {
+        "queryType": "LogAnalytics",
+        "query": "DatabricksJobs\n| where TimeGenerated > ago(15m)\n| where ActionName == 'runFailed' or ActionName == 'runTimedOut'\n| extend JobName = tostring(parse_json(RequestParams).job_name)\n| project TimeGenerated, JobName, ActionName, ResponseStatus, WorkspaceId\n| summarize FailedRuns = count() by JobName, ActionName\n| where FailedRuns > 0",
+        "operator": "GreaterThan",
+        "threshold": 0,
+        "timeAggregation": "Count"
+      },
+      "actionGroupName": "ag-dataplatform-dr-ops"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "name": "DR-Databricks-Metadata-Export-Sync",
+  "tags": {
+    "Project": "azure-data-platform-dr",
+    "Environment": "Production",
+    "Tier": "DisasterRecovery-Critical",
+    "ManagedBy": "AzureDevOps"
+  },
+  "description": "Orchestrates automated 6-hourly metadata backup of Unity Catalog, Cluster Policies, and Job DAGs to ADLS Gen2 geo-redundant storage with restore-readiness verification.",
+  "schedule": {
+    "quartz_cron_expression": "0 0 */6 * * ?",
+    "timezone_id": "UTC",
+    "pause_status": "PAUSED"
+  },
+  "max_concurrent_runs": 1,
+  "timeout_seconds": 3600,
+  "email_notifications": {
+    "on_start": [],
+    "on_success": [
+      "dataops-dr-reports@enterprise.com"
+    ],
+    "on_failure": [
+      "dataops-dr-oncall@enterprise.com",
+      "cloud-reliability-lead@enterprise.com"
+    ],
+    "no_alert_for_skipped_runs": true
+  },
+  "webhook_notifications": {
+    "on_failure": [
+      {
+        "id": "wh-teams-dr-channel-alerts"
+      }
+    ]
+  },
+  "job_clusters": [
+    {
+      "job_cluster_key": "dr_metadata_export_cluster",
+      "new_cluster": {
+        "spark_version": "14.3.x-scala2.12",
+        "spark_conf": {
+          "spark.master": "local[*]",
+          "spark.databricks.cluster.profile": "singleNode"
+        },
+        "custom_tags": {
+          "ResourceClass": "SingleNode",
+          "CostCenter": "DataOps-DR-POC"
+        },
+        "node_type_id": "Standard_D4ds_v5",
+        "driver_node_type_id": "Standard_D4ds_v5",
+        "spark_env_vars": {
+          "PRIMARY_STORAGE_ACCOUNT": "stgdataplatformeastus",
+          "STORAGE_CONTAINER_METADATA": "dr-metadata-backups",
+          "SECONDARY_STORAGE_ACCOUNT": "stgdataplatformwestus"
+        },
+        "autotermination_minutes": 10,
+        "num_workers": 0
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task_key": "export_databricks_metadata",
+      "description": "Extracts Unity Catalog catalogs, schemas, tables, cluster policies, and workflow definitions.",
+      "job_cluster_key": "dr_metadata_export_cluster",
+      "spark_python_task": {
+        "python_file": "dbfs:/scripts/databricks/export_metadata.py",
+        "parameters": [
+          "--upload",
+          "--output-dir", "/dbfs/tmp/reports"
+        ]
+      },
+      "timeout_seconds": 1800,
+      "max_retries": 2,
+      "min_retry_interval_millis": 60000,
+      "retry_on_timeout": false
+    },
+    {
+      "task_key": "validate_restore_readiness",
+      "depends_on": [
+        {
+          "task_key": "export_databricks_metadata"
+        }
+      ],
+      "description": "Performs structural validation and secondary region storage remapping verification on the exported bundle.",
+      "job_cluster_key": "dr_metadata_export_cluster",
+      "spark_python_task": {
+        "python_file": "dbfs:/scripts/databricks/validate_restore_readiness.py",
+        "parameters": [
+          "--input", "/dbfs/tmp/reports/databricks_metadata_export_latest.json",
+          "--target-storage", "stgdataplatformwestus"
+        ]
+      },
+      "timeout_seconds": 600,
+      "max_retries": 1
+    },
+    {
+      "task_key": "dispatch_dr_telemetry",
+      "depends_on": [
+        {
+          "task_key": "validate_restore_readiness"
+        }
+      ],
+      "description": "Sends custom JSON heartbeat and backup execution metrics to Azure Log Analytics.",
+      "job_cluster_key": "dr_metadata_export_cluster",
+      "spark_python_task": {
+        "python_file": "dbfs:/scripts/monitoring/emit_log_analytics_heartbeat.py",
+        "parameters": [
+          "--status", "SUCCESS",
+          "--component", "DatabricksMetadataSync"
+        ]
+      },
+      "timeout_seconds": 300
+    }
+  ],
+  "format": "MULTI_TASK"
+}

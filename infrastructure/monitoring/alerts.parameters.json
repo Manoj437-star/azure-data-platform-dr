@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "actionGroupName": {
+      "value": "ag-dataplatform-dr-ops"
+    },
+    "actionGroupShortName": {
+      "value": "DROpsAlerts"
+    },
+    "alertEmailAddress": {
+      "value": "dataops-oncall@enterprise.com"
+    },
+    "teamsWebhookUrl": {
+      "value": "https://outlook.office.com/webhook/placeholder-teams-webhook-url"
+    },
+    "pagerdutyWebhookUrl": {
+      "value": "https://events.pagerduty.com/integration/placeholder-integration-key/enqueue"
+    },
+    "synapseWorkspaceName": {
+      "value": "syn-prod-eastus-01"
+    },
+    "sqlPoolName": {
+      "value": "sqldw_prod"
+    },
+    "storageAccountName": {
+      "value": "stgdataplatformeastus"
+    },
+    "logAnalyticsWorkspaceId": {
+      "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dataplatform-prod-eastus/providers/Microsoft.OperationalInsights/workspaces/law-dataplatform-prod"
+    }
+  }
+}

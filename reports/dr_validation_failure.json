@@ -1,0 +1,107 @@
+{
+  "validation_timestamp_utc": "2026-11-24T14:34:41.084376+00:00",
+  "execution_duration_seconds": 0.5,
+  "overall_status": "FAIL",
+  "execution_mode": "MockMode",
+  "test_target": {
+    "primary_workspace": "syn-prod-eastus-01",
+    "secondary_workspace": "syn-dr-westus-01",
+    "source_pool": "sqldw_prod",
+    "target_pool": "sqldw_dr_validation_test"
+  },
+  "restore_phase": {
+    "status": "Succeeded",
+    "source_workspace": "syn-prod-eastus-01",
+    "source_pool": "sqldw_prod",
+    "target_workspace": "syn-dr-westus-01",
+    "target_pool": "sqldw_dr_validation_test",
+    "target_sku": "DW1000c",
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "elapsed_seconds": 43.0,
+    "restore_type": "GeoRestore",
+    "provisioning_state": "Online",
+    "endpoint": "syn-dr-westus-01.sql.azuresynapse.net"
+  },
+  "schema_validation": {
+    "status": "FAIL",
+    "checks": [
+      {
+        "table_name": "dim_customer",
+        "status": "PASS",
+        "expected_column_count": 4,
+        "actual_column_count": 4,
+        "distribution": "REPLICATE",
+        "index_type": "CLUSTERED COLUMNSTORE INDEX",
+        "error": null
+      },
+      {
+        "table_name": "fact_daily_orders",
+        "status": "PASS",
+        "expected_column_count": 5,
+        "actual_column_count": 5,
+        "distribution": "HASH(customer_id)",
+        "index_type": "CLUSTERED COLUMNSTORE INDEX",
+        "error": null
+      },
+      {
+        "table_name": "dim_product",
+        "status": "FAIL",
+        "expected_column_count": 3,
+        "actual_column_count": 1,
+        "distribution": "REPLICATE",
+        "index_type": "CLUSTERED COLUMNSTORE INDEX",
+        "error": "Missing expected columns in restored schema: ['product_name', 'category']"
+      }
+    ]
+  },
+  "data_integrity_validation": {
+    "status": "FAIL",
+    "checks": [
+      {
+        "table_name": "dim_customer",
+        "status": "PASS",
+        "baseline_rows": 1250000,
+        "actual_rows": 1250000,
+        "delta_rows": 0,
+        "variance_percent": 0.0,
+        "error": null
+      },
+      {
+        "table_name": "fact_daily_orders",
+        "status": "FAIL",
+        "baseline_rows": 48200000,
+        "actual_rows": 35100000,
+        "delta_rows": 13100000,
+        "variance_percent": 27.1784,
+        "error": "Row count variance (27.1784%) exceeds tolerance (0.05%)"
+      },
+      {
+        "table_name": "dim_product",
+        "status": "PASS",
+        "baseline_rows": 45000,
+        "actual_rows": 45000,
+        "delta_rows": 0,
+        "variance_percent": 0.0,
+        "error": null
+      },
+      {
+        "query_type": "CanaryFinancialChecksum",
+        "query": "SELECT SUM(net_amount) FROM fact_daily_orders WHERE order_date >= '2026-01-01'",
+        "status": "FAIL",
+        "expected_value": 142580924.5,
+        "actual_value": 98200110.2,
+        "error": "Financial checksum mismatch: delta=44380814.30"
+      }
+    ]
+  },
+  "unity_catalog_replay": {
+    "status": "PASS",
+    "details": {
+      "status": "PASS",
+      "catalogs_verified": 2,
+      "tables_verified": 4,
+      "external_storage_validated": true,
+      "target_adls_path": "abfss://business-gold@stgdataplatformwestus.dfs.core.windows.net/"
+    }
+  }
+}

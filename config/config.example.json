@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "environment": "POC-FastTrack",
+  "mockMode": true,
+  "regions": {
+    "primary": {
+      "name": "East US",
+      "code": "eastus",
+      "resourceGroup": "rg-dataplatform-prod-eastus"
+    },
+    "secondary": {
+      "name": "West US",
+      "code": "westus",
+      "resourceGroup": "rg-dataplatform-dr-westus"
+    }
+  },
+  "synapse": {
+    "primaryWorkspace": "syn-prod-eastus-01",
+    "secondaryWorkspace": "syn-dr-westus-01",
+    "dedicatedSqlPools": [
+      {
+        "poolName": "sqldw_prod",
+        "performanceTier": "DW1000c",
+        "expectedBackupIntervalHours": 8,
+        "maxAllowedDelayHours": 10,
+        "historyRetentionDays": 7,
+        "geoBackupCheckDaily": true
+      },
+      {
+        "poolName": "sqldw_datamart",
+        "performanceTier": "DW500c",
+        "expectedBackupIntervalHours": 8,
+        "maxAllowedDelayHours": 10,
+        "historyRetentionDays": 7,
+        "geoBackupCheckDaily": true
+      }
+    ],
+    "sparkPools": [
+      {
+        "poolName": "spark_analytics",
+        "nodeSize": "Medium",
+        "minNodes": 3,
+        "maxNodes": 10,
+        "autoPauseMinutes": 15
+      }
+    ],
+    "pipelineGitRepo": {
+      "organization": "EnterpriseOrg",
+      "project": "DataPlatform",
+      "repository": "synapse-artifacts",
+      "branch": "main"
+    }
+  },
+  "databricks": {
+    "primaryWorkspaceUrl": "https://adb-1234567890123456.7.azuredatabricks.net",
+    "secondaryWorkspaceUrl": "https://adb-9876543210987654.3.azuredatabricks.net",
+    "backupScheduleCron": "0 */6 * * *",
+    "exportScope": {
+      "catalogs": ["corporate_dw", "analytics_sandbox"],
+      "exportSchemas": true,
+      "exportTables": true,
+      "exportGrants": true,
+      "exportClusterPolicies": true,
+      "exportJobs": true
+    },
+    "targetBackupStorage": {
+      "storageAccount": "stgdataplatformeastus",
+      "container": "dr-metadata-backups",
+      "basePrefix": "databricks/unity-catalog/"
+    }
+  },
+  "storage": {
+    "primaryAccount": "stgdataplatformeastus",
+    "secondaryAccount": "stgdataplatformwestus",
+    "redundancyType": "RA-GRS",
+    "replicationLagThresholdMinutes": 15,
+    "containers": [
+      "raw-bronze",
+      "curated-silver",
+      "business-gold",
+      "dr-metadata-backups"
+    ]
+  },
+  "keyVault": {
+    "primaryVault": "kv-prod-eastus-01",
+    "secondaryVault": "kv-dr-westus-01",
+    "replicationMechanism": "Azure-DevOps-Managed-Sync"
+  },
+  "notifications": {
+    "teamsWebhookUrl": "https://outlook.office.com/webhook/placeholder-teams-webhook-url",
+    "logAnalytics": {
+      "workspaceId": "00000000-0000-0000-0000-000000000000",
+      "logType": "AzureDataPlatformDR_CL"
+    }
+  },
+  "rtoRpoTargets": {
+    "synapseSqlPool": {
+      "rtoHours": 4,
+      "rpoHours": 8
+    },
+    "databricksUnityCatalog": {
+      "rtoHours": 2,
+      "rpoHours": 6
+    },
+    "deltaLakeData": {
+      "rtoHours": 1,
+      "rpoHours": 0.25
+    }
+  }
+}

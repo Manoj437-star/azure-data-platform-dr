@@ -1,0 +1,12 @@
+{
+    "ValidationTimestampUtc":  "2026-11-24T13:24:00.2511161Z",
+    "WorkspaceName":  "syn-prod-eastus-01",
+    "ResourceGroupName":  "rg-dataplatform-prod-eastus",
+    "OverallStatus":  "FAIL",
+    "ExecutionMode":  "MockMode (RegionalProvisioningRestriction)",
+    "ErrorCode":  "SqlServerRegionDoesNotAllowProvisioning",
+    "RegionalQuotaRestricted":  true,
+    "AffectedRegion":  "eastus",
+    "RecommendedAction":  "Request Azure regional quota exemption for \u0027eastus\u0027 via Azure Support, or evaluate alternative paired regions (East US 2, Central US).",
+    "Error":  "SqlServerRegionDoesNotAllowProvisioning: Location \u0027eastus\u0027 is not accepting creation of new Windows Azure SQL Database servers for the subscription \u0027634797e9-e825-4199-b9c1-40fc24dc3400\u0027 at this time."
+}

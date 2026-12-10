@@ -1,0 +1,220 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "ARM Template representation of workspaces.bicep for Synapse & Databricks Workspaces"
+  },
+  "parameters": {
+    "primaryLocation": {
+      "type": "string",
+      "defaultValue": "eastus",
+      "metadata": {
+        "description": "Primary region"
+      }
+    },
+    "secondaryLocation": {
+      "type": "string",
+      "defaultValue": "westus",
+      "metadata": {
+        "description": "Secondary region"
+      }
+    },
+    "primarySynapseName": {
+      "type": "string",
+      "defaultValue": "syn-prod-eastus-01",
+      "metadata": {
+        "description": "Primary Synapse Workspace Name"
+      }
+    },
+    "secondarySynapseName": {
+      "type": "string",
+      "defaultValue": "syn-dr-westus-01",
+      "metadata": {
+        "description": "Secondary Synapse Workspace Name"
+      }
+    },
+    "primaryDatabricksName": {
+      "type": "string",
+      "defaultValue": "adb-prod-eastus-01",
+      "metadata": {
+        "description": "Primary Databricks Workspace Name"
+      }
+    },
+    "secondaryDatabricksName": {
+      "type": "string",
+      "defaultValue": "adb-dr-westus-01",
+      "metadata": {
+        "description": "Secondary Databricks Workspace Name"
+      }
+    },
+    "defaultDataLakeStorageAccountUrl": {
+      "type": "string",
+      "defaultValue": "https://stgdataplatformeastus.dfs.core.windows.net",
+      "metadata": {
+        "description": "Default ADLS Gen2 filesystem ID for Synapse"
+      }
+    },
+    "sqlAdministratorLogin": {
+      "type": "string",
+      "defaultValue": "sqladminuser",
+      "metadata": {
+        "description": "SQL Administrator Login for Synapse Workspaces"
+      }
+    },
+    "sqlAdministratorLoginPassword": {
+      "type": "securestring",
+      "defaultValue": "P@ssw0rd12345!",
+      "metadata": {
+        "description": "SQL Administrator Login Password for Synapse Workspaces"
+      }
+    },
+    "deployDedicatedSqlPool": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "Whether to provision Dedicated SQL Pool (DW1000c). Set to false for base workspace deployment to prevent compute charges."
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Synapse/workspaces",
+      "apiVersion": "2021-06-01",
+      "name": "[parameters('primarySynapseName')]",
+      "location": "[parameters('primaryLocation')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "defaultDataLakeStorage": {
+          "accountUrl": "[parameters('defaultDataLakeStorageAccountUrl')]",
+          "filesystem": "curated-silver"
+        },
+        "sqlAdministratorLogin": "[parameters('sqlAdministratorLogin')]",
+        "sqlAdministratorLoginPassword": "[parameters('sqlAdministratorLoginPassword')]"
+      }
+    },
+    {
+      "condition": "[parameters('deployDedicatedSqlPool')]",
+      "type": "Microsoft.Synapse/workspaces/sqlPools",
+      "apiVersion": "2021-06-01",
+      "name": "[concat(parameters('primarySynapseName'), '/sqldw_prod')]",
+      "location": "[parameters('primaryLocation')]",
+      "sku": {
+        "name": "DW1000c"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Synapse/workspaces', parameters('primarySynapseName'))]"
+      ],
+      "properties": {
+        "collation": "SQL_Latin1_General_CP1_CI_AS",
+        "createMode": "Default"
+      }
+    },
+    {
+      "type": "Microsoft.Synapse/workspaces/bigDataPools",
+      "apiVersion": "2021-06-01",
+      "name": "[concat(parameters('primarySynapseName'), '/spark_analytics')]",
+      "location": "[parameters('primaryLocation')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Synapse/workspaces', parameters('primarySynapseName'))]"
+      ],
+      "properties": {
+        "nodeSize": "Medium",
+        "nodeSizeFamily": "MemoryOptimized",
+        "autoScale": {
+          "enabled": true,
+          "minNodeCount": 3,
+          "maxNodeCount": 10
+        },
+        "autoPause": {
+          "enabled": true,
+          "delayInMinutes": 15
+        },
+        "sparkVersion": "3.4"
+      }
+    },
+    {
+      "type": "Microsoft.Synapse/workspaces",
+      "apiVersion": "2021-06-01",
+      "name": "[parameters('secondarySynapseName')]",
+      "location": "[parameters('secondaryLocation')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "defaultDataLakeStorage": {
+          "accountUrl": "https://stgdataplatformwestus.dfs.core.windows.net",
+          "filesystem": "curated-silver"
+        },
+        "sqlAdministratorLogin": "[parameters('sqlAdministratorLogin')]",
+        "sqlAdministratorLoginPassword": "[parameters('sqlAdministratorLoginPassword')]"
+      }
+    },
+    {
+      "type": "Microsoft.Synapse/workspaces/bigDataPools",
+      "apiVersion": "2021-06-01",
+      "name": "[concat(parameters('secondarySynapseName'), '/spark_analytics')]",
+      "location": "[parameters('secondaryLocation')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Synapse/workspaces', parameters('secondarySynapseName'))]"
+      ],
+      "properties": {
+        "nodeSize": "Medium",
+        "nodeSizeFamily": "MemoryOptimized",
+        "autoScale": {
+          "enabled": true,
+          "minNodeCount": 3,
+          "maxNodeCount": 10
+        },
+        "autoPause": {
+          "enabled": true,
+          "delayInMinutes": 15
+        },
+        "sparkVersion": "3.4"
+      }
+    },
+    {
+      "type": "Microsoft.Databricks/workspaces",
+      "apiVersion": "2023-02-01",
+      "name": "[parameters('primaryDatabricksName')]",
+      "location": "[parameters('primaryLocation')]",
+      "sku": {
+        "name": "premium"
+      },
+      "properties": {
+        "managedResourceGroupId": "[subscriptionResourceId('Microsoft.Resources/resourceGroups', 'rg-adb-managed-eastus')]"
+      }
+    },
+    {
+      "type": "Microsoft.Databricks/workspaces",
+      "apiVersion": "2023-02-01",
+      "name": "[parameters('secondaryDatabricksName')]",
+      "location": "[parameters('secondaryLocation')]",
+      "sku": {
+        "name": "premium"
+      },
+      "properties": {
+        "managedResourceGroupId": "[subscriptionResourceId('Microsoft.Resources/resourceGroups', 'rg-adb-managed-westus')]"
+      }
+    }
+  ],
+  "outputs": {
+    "primarySynapseId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Synapse/workspaces', parameters('primarySynapseName'))]"
+    },
+    "secondarySynapseId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Synapse/workspaces', parameters('secondarySynapseName'))]"
+    },
+    "primaryDatabricksId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Databricks/workspaces', parameters('primaryDatabricksName'))]"
+    },
+    "secondaryDatabricksId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Databricks/workspaces', parameters('secondaryDatabricksName'))]"
+    }
+  }
+}

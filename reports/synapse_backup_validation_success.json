@@ -1,0 +1,50 @@
+{
+    "ValidationTimestampUtc":  "2026-11-24T14:34:37.9643955Z",
+    "WorkspaceName":  "syn-prod-eastus-01",
+    "ResourceGroupName":  "rg-dataplatform-prod-eastus",
+    "OverallStatus":  "PASS",
+    "ExecutionMode":  "MockMode (Healthy)",
+    "SlaRules":  {
+                     "ExpectedCadenceHours":  8,
+                     "MaxAllowedDelayHours":  10,
+                     "HistoryRetentionDays":  7
+                 },
+    "DedicatedSqlPools":  [
+                              {
+                                  "PoolName":  "sqldw_prod",
+                                  "Sku":  "DW1000c",
+                                  "Status":  "PASS",
+                                  "LatestRestorePointUtc":  "2026-11-24T12:22:37.9772860Z",
+                                  "LatestRestorePointAgeHours":  2.2,
+                                  "AvailableRestorePointsCount":  3,
+                                  "IntervalsBetweenSnapshotsHours":  [
+                                                                         7.9,
+                                                                         8.2
+                                                                     ],
+                                  "GeoBackupAvailable":  true,
+                                  "LastGeoBackupDateUtc":  "2026-11-24T07:04:37.9772860Z",
+                                  "GeoBackupAgeHours":  7.5,
+                                  "BreachReasons":  [
+
+                                                    ]
+                              },
+                              {
+                                  "PoolName":  "sqldw_datamart",
+                                  "Sku":  "DW500c",
+                                  "Status":  "PASS",
+                                  "LatestRestorePointUtc":  "2026-11-24T12:22:38.0387970Z",
+                                  "LatestRestorePointAgeHours":  2.2,
+                                  "AvailableRestorePointsCount":  3,
+                                  "IntervalsBetweenSnapshotsHours":  [
+                                                                         7.9,
+                                                                         8.2
+                                                                     ],
+                                  "GeoBackupAvailable":  true,
+                                  "LastGeoBackupDateUtc":  "2026-11-24T07:04:38.0387970Z",
+                                  "GeoBackupAgeHours":  7.5,
+                                  "BreachReasons":  [
+
+                                                    ]
+                              }
+                          ]
+}

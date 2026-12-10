@@ -1,0 +1,87 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "automationAccount": {
+    "name": "aa-dataplatform-dr-eastus-01",
+    "location": "eastus",
+    "resourceGroup": "rg-dataplatform-prod-eastus",
+    "sku": {
+      "name": "Basic"
+    },
+    "identity": {
+      "type": "SystemAssigned",
+      "description": "System-Assigned Managed Identity used to query Synapse REST APIs without storing credentials."
+    },
+    "roleAssignments": [
+      {
+        "roleDefinition": "Reader",
+        "scope": "/subscriptions/634797e9-e825-4199-b9c1-40fc24dc3400/resourceGroups/rg-dataplatform-prod-eastus",
+        "description": "Allows runbook to discover Synapse workspaces and Dedicated SQL Pools."
+      },
+      {
+        "roleDefinition": "Synapse Viewer",
+        "scope": "/subscriptions/634797e9-e825-4199-b9c1-40fc24dc3400/resourceGroups/rg-dataplatform-prod-eastus/providers/Microsoft.Synapse/workspaces/syn-prod-eastus-01",
+        "description": "Allows runbook to list restore points and check geo-backup replication status."
+      }
+    ]
+  },
+  "runbook": {
+    "name": "Validate-Synapse-DedicatedSqlPool-Backups",
+    "type": "PowerShell72",
+    "description": "Audits restore points every 8 hours and alerts on RPO SLA breaches (>10h lag or missing restore points).",
+    "scriptSourcePath": "infrastructure/automation/Synapse-Backup-Validation-Runbook.ps1",
+    "parameters": {
+      "WorkspaceName": "syn-prod-eastus-01",
+      "ResourceGroupName": "rg-dataplatform-prod-eastus",
+      "SubscriptionId": "634797e9-e825-4199-b9c1-40fc24dc3400",
+      "MockMode": true,
+      "MockScenario": "Healthy",
+      "TeamsWebhookUrl": ""
+    },
+    "logVerbose": true,
+    "logProgress": true
+  },
+  "schedule": {
+    "name": "sched-synapse-backup-audit-8h",
+    "description": "Runs every 8 hours (00:00, 08:00, 16:00 UTC). Currently INACTIVE to prevent unexpected costs.",
+    "frequency": "Hour",
+    "interval": 8,
+    "startTime": "2026-11-25T00:00:00Z",
+    "expiryTime": "9999-12-31T23:59:59Z",
+    "timeZone": "UTC",
+    "advancedSchedule": {
+      "cronExpression": "0 0,8,16 * * *"
+    },
+    "status": "Inactive",
+    "isEnabled": false
+  },
+  "monitoring": {
+    "logAnalyticsIntegration": {
+      "workspaceName": "law-dataplatform-prod-eastus",
+      "diagnosticSettingName": "diag-automation-to-law",
+      "logs": [
+        {
+          "category": "JobLogs",
+          "enabled": true,
+          "retentionPolicy": { "days": 30, "enabled": true }
+        },
+        {
+          "category": "JobStreams",
+          "enabled": true,
+          "retentionPolicy": { "days": 30, "enabled": true }
+        }
+      ],
+      "metrics": [
+        {
+          "category": "AllMetrics",
+          "enabled": true,
+          "retentionPolicy": { "days": 30, "enabled": true }
+        }
+      ]
+    },
+    "alerting": {
+      "teamsWebhookChannel": "Disaster-Recovery-Alerts",
+      "severity": "Sev1-Critical",
+      "onFailureOnly": true
+    }
+  }
+}

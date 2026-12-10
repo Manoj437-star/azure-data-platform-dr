@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "primaryLocation": {
+      "value": "eastus"
+    },
+    "secondaryLocation": {
+      "value": "westus"
+    },
+    "primarySynapseName": {
+      "value": "syn-prod-eastus-01"
+    },
+    "secondarySynapseName": {
+      "value": "syn-dr-westus-01"
+    },
+    "primaryDatabricksName": {
+      "value": "adb-prod-eastus-01"
+    },
+    "secondaryDatabricksName": {
+      "value": "adb-dr-westus-01"
+    },
+    "defaultDataLakeStorageAccountUrl": {
+      "value": "https://stgdataplatformeastus.dfs.core.windows.net"
+    },
+    "sqlAdministratorLogin": {
+      "value": "sqladminuser"
+    },
+    "sqlAdministratorLoginPassword": {
+      "value": "P@ssw0rd12345!"
+    },
+    "deployDedicatedSqlPool": {
+      "value": false
+    }
+  }
+}

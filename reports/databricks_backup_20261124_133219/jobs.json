@@ -1,0 +1,46 @@
+[
+  {
+    "job_id": 101,
+    "settings": {
+      "name": "Daily_Gold_Aggregation_Workflow",
+      "schedule": {
+        "quartz_cron_expression": "0 0 4 * * ?",
+        "timezone_id": "UTC",
+        "pause_status": "PAUSED"
+      },
+      "tasks": [
+        {
+          "task_key": "silver_to_gold_orders",
+          "notebook_task": {
+            "notebook_path": "/Production/ETL/TransformOrdersGold"
+          },
+          "timeout_seconds": 3600
+        }
+      ],
+      "email_notifications": {
+        "on_failure": [
+          "dataops-oncall@enterprise.com"
+        ]
+      }
+    }
+  },
+  {
+    "job_id": 202,
+    "settings": {
+      "name": "Hourly_Telemetry_Ingestion",
+      "schedule": {
+        "quartz_cron_expression": "0 0 * * * ?",
+        "timezone_id": "UTC",
+        "pause_status": "UNPAUSED"
+      },
+      "tasks": [
+        {
+          "task_key": "stream_telemetry",
+          "notebook_task": {
+            "notebook_path": "/Production/Streaming/ProcessTelemetry"
+          }
+        }
+      ]
+    }
+  }
+]

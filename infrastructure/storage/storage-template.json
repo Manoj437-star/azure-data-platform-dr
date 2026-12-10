@@ -1,0 +1,175 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "ARM Template representation of storage.bicep for ADLS Gen2 Geo-Redundant Storage"
+  },
+  "parameters": {
+    "primaryLocation": {
+      "type": "string",
+      "defaultValue": "eastus",
+      "metadata": {
+        "description": "Primary region location"
+      }
+    },
+    "secondaryLocation": {
+      "type": "string",
+      "defaultValue": "westus",
+      "metadata": {
+        "description": "Secondary (DR) region location"
+      }
+    },
+    "primaryStorageAccountName": {
+      "type": "string",
+      "defaultValue": "stgdataplatformeastus",
+      "metadata": {
+        "description": "Primary ADLS Gen2 Storage Account Name"
+      }
+    },
+    "secondaryStorageAccountName": {
+      "type": "string",
+      "defaultValue": "stgdataplatformwestus",
+      "metadata": {
+        "description": "Secondary ADLS Gen2 Storage Account Name"
+      }
+    },
+    "storageSku": {
+      "type": "string",
+      "defaultValue": "Standard_RAGRS",
+      "allowedValues": [
+        "Standard_RAGRS",
+        "Standard_GRS",
+        "Standard_LRS"
+      ],
+      "metadata": {
+        "description": "SKU name for geo-redundant storage"
+      }
+    }
+  },
+  "variables": {
+    "containers": [
+      "raw-bronze",
+      "curated-silver",
+      "business-gold",
+      "dr-metadata-backups"
+    ]
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[parameters('primaryStorageAccountName')]",
+      "location": "[parameters('primaryLocation')]",
+      "sku": {
+        "name": "[parameters('storageSku')]"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "isHnsEnabled": true,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
+        "allowBlobPublicAccess": false,
+        "networkAcls": {
+          "bypass": "AzureServices",
+          "defaultAction": "Allow"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices",
+      "apiVersion": "2023-01-01",
+      "name": "[concat(parameters('primaryStorageAccountName'), '/default')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('primaryStorageAccountName'))]"
+      ],
+      "properties": {
+        "deleteRetentionPolicy": {
+          "enabled": true,
+          "days": 14
+        },
+        "containerDeleteRetentionPolicy": {
+          "enabled": true,
+          "days": 14
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-01-01",
+      "name": "[concat(parameters('primaryStorageAccountName'), '/default/', variables('containers')[copyIndex()])]",
+      "copy": {
+        "name": "primaryContainerLoop",
+        "count": "[length(variables('containers'))]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('primaryStorageAccountName'), 'default')]"
+      ],
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[parameters('secondaryStorageAccountName')]",
+      "location": "[parameters('secondaryLocation')]",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "isHnsEnabled": true,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
+        "allowBlobPublicAccess": false
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices",
+      "apiVersion": "2023-01-01",
+      "name": "[concat(parameters('secondaryStorageAccountName'), '/default')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('secondaryStorageAccountName'))]"
+      ],
+      "properties": {
+        "deleteRetentionPolicy": {
+          "enabled": true,
+          "days": 14
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-01-01",
+      "name": "[concat(parameters('secondaryStorageAccountName'), '/default/', variables('containers')[copyIndex()])]",
+      "copy": {
+        "name": "secondaryContainerLoop",
+        "count": "[length(variables('containers'))]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('secondaryStorageAccountName'), 'default')]"
+      ],
+      "properties": {
+        "publicAccess": "None"
+      }
+    }
+  ],
+  "outputs": {
+    "primaryStorageAccountId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Storage/storageAccounts', parameters('primaryStorageAccountName'))]"
+    },
+    "secondaryStorageAccountId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Storage/storageAccounts', parameters('secondaryStorageAccountName'))]"
+    },
+    "primaryDfsEndpoint": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('primaryStorageAccountName')), '2023-01-01').primaryEndpoints.dfs]"
+    },
+    "secondaryDfsEndpoint": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('secondaryStorageAccountName')), '2023-01-01').primaryEndpoints.dfs]"
+    }
+  }
+}

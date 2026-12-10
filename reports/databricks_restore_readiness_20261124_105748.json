@@ -1,0 +1,72 @@
+{
+  "report_timestamp_utc": "2026-11-24T10:57:48.860045+00:00",
+  "backup_input": "reports/databricks_metadata_export_20261124_105556.json",
+  "overall_readiness": "RESTORE_READY",
+  "target_dr_workspace": "https://adb-7405611043289383.3.azuredatabricks.net",
+  "target_dr_storage": "stgdataplatformwestus",
+  "summary": {
+    "total_checks": 8,
+    "passed": 8,
+    "warnings": 0,
+    "failures": 0
+  },
+  "source_metadata_summary": {
+    "metadata_version": "1.0.0",
+    "export_timestamp_utc": "2026-11-24T10:55:44.399830+00:00",
+    "source_workspace": "https://adb-7405607615321980.0.azuredatabricks.net",
+    "execution_mode": "LiveAzure",
+    "catalog_count": 0,
+    "cluster_policy_count": 0,
+    "job_count": 0
+  },
+  "checks": [
+    {
+      "check_id": "CHK-01",
+      "title": "Backup Package Parsing",
+      "status": "PASS",
+      "details": "JSON parsed successfully."
+    },
+    {
+      "check_id": "CHK-02",
+      "title": "Root Schema Validation",
+      "status": "PASS",
+      "details": "All 8 required root keys present."
+    },
+    {
+      "check_id": "CHK-03",
+      "title": "Metadata Version & Timestamp",
+      "status": "PASS",
+      "details": "Version=1.0.0, ExportTimestamp=2026-11-24T10:55:44.399830+00:00"
+    },
+    {
+      "check_id": "CHK-04",
+      "title": "Unity Catalog Content",
+      "status": "PASS",
+      "details": "0 catalogs present (clean zero-state from newly provisioned workspace). Restore engine will execute clean setup."
+    },
+    {
+      "check_id": "CHK-05",
+      "title": "Cluster Policies Content",
+      "status": "PASS",
+      "details": "0 cluster policies present (workspace default baseline)."
+    },
+    {
+      "check_id": "CHK-06",
+      "title": "Jobs & Workflows Content",
+      "status": "PASS",
+      "details": "0 jobs present (workspace baseline)."
+    },
+    {
+      "check_id": "CHK-07",
+      "title": "Secondary Region Storage Remapping",
+      "status": "PASS",
+      "details": "Storage root remapping identified: Primary 'stgdataplatformeastus' -> Secondary 'stgdataplatformwestus'."
+    },
+    {
+      "check_id": "CHK-08",
+      "title": "Target Workspace Configuration",
+      "status": "PASS",
+      "details": "Secondary failover target resolved: https://adb-7405611043289383.3.azuredatabricks.net"
+    }
+  ]
+}

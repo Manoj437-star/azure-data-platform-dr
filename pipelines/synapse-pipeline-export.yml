@@ -1,0 +1,103 @@
+# ==============================================================================
+# Azure DevOps Pipeline: Synapse Artifact Export to Git
+# Continuous Integration & DR Disaster Recovery Artifact Synchronizer
+# ==============================================================================
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - synapse-workspace/**
+
+schedules:
+  - cron: "0 */6 * * *"
+    displayName: "Every 6 Hours Synapse Artifact Sync"
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: vg-dataplatform-credentials
+  - name: azureServiceConnection
+    value: 'sc-azure-dataplatform-prod'
+  - name: primaryWorkspaceName
+    value: 'syn-prod-eastus-01'
+  - name: resourceGroupName
+    value: 'rg-dataplatform-prod-eastus'
+
+stages:
+  - stage: ExportAndValidate
+    displayName: 'Export Synapse Artifacts & Validate'
+    jobs:
+      - job: ExportSynapseArtifacts
+        displayName: 'Export Pipelines & Linked Services'
+        steps:
+          - checkout: self
+            persistCredentials: true
+
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '3.11'
+            displayName: 'Set up Python 3.11'
+
+          - script: |
+              python -m pip install --upgrade pip pyyaml
+            displayName: 'Install Validation Dependencies'
+
+          - task: AzureCLI@2
+            displayName: 'Extract Synapse Pipeline JSON Definitions'
+            inputs:
+              azureSubscription: $(azureServiceConnection)
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                set -euo pipefail
+                echo "Exporting Synapse artifacts from $(primaryWorkspaceName)..."
+                mkdir -p artifacts/synapse/pipeline
+                mkdir -p artifacts/synapse/dataset
+                mkdir -p artifacts/synapse/linkedService
+                mkdir -p artifacts/synapse/trigger
+
+                # Export Pipelines
+                az synapse pipeline list --workspace-name $(primaryWorkspaceName) --query "[].{name:name}" -o tsv | while read -r pipeline_name; do
+                  echo "Exporting Pipeline: $pipeline_name"
+                  az synapse pipeline show --workspace-name $(primaryWorkspaceName) --name "$pipeline_name" -o json > "artifacts/synapse/pipeline/${pipeline_name}.json"
+                done
+
+                # Export Linked Services
+                az synapse linked-service list --workspace-name $(primaryWorkspaceName) --query "[].{name:name}" -o tsv | while read -r ls_name; do
+                  echo "Exporting Linked Service: $ls_name"
+                  az synapse linked-service show --workspace-name $(primaryWorkspaceName) --name "$ls_name" -o json > "artifacts/synapse/linkedService/${ls_name}.json"
+                done
+
+          - script: |
+              python -c "
+              import os, json
+              for root, dirs, files in os.walk('artifacts/synapse'):
+                  for f in files:
+                      if f.endswith('.json'):
+                          path = os.path.join(root, f)
+                          with open(path) as stream:
+                              json.load(stream)
+              print('All exported Synapse JSON artifacts validated successfully.')
+              "
+            displayName: 'Validate Exported JSON Syntaxes'
+
+          - script: |
+              git config user.name "DataOps DR Automation Agent"
+              git config user.email "dataops-dr@enterprise.com"
+              git add artifacts/synapse/
+              if git diff-index --quiet HEAD --; then
+                echo "No changes detected in Synapse artifacts."
+              else
+                git commit -m "Automated DR Sync: Synapse artifacts export [skip ci]"
+                git push origin HEAD:main
+                echo "Synapse artifacts synchronized to Git repository."
+              fi
+            displayName: 'Commit Artifacts to Version Control'

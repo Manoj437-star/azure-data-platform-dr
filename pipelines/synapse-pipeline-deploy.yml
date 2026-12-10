@@ -1,0 +1,110 @@
+# ==============================================================================
+# Azure DevOps Pipeline: Synapse Artifact Redeployment to Standby DR Workspace
+# Automated Multi-Region Release & DR Failover Orchestrator
+# ==============================================================================
+
+parameters:
+  - name: targetWorkspaceName
+    displayName: 'Target Synapse Workspace'
+    type: string
+    default: 'syn-dr-westus-01'
+
+  - name: targetResourceGroup
+    displayName: 'Target Resource Group'
+    type: string
+    default: 'rg-dataplatform-dr-westus'
+
+  - name: deploymentReason
+    displayName: 'Deployment Trigger Reason'
+    type: string
+    default: 'Routine-Warm-Sync'
+    values:
+      - 'Routine-Warm-Sync'
+      - 'Quarterly-DR-Drill'
+      - 'Actual-Disaster-Declaration'
+
+  - name: pauseTriggersInStandby
+    displayName: 'Pause Triggers in Target Workspace'
+    type: boolean
+    default: true
+
+trigger: none
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  - group: vg-dataplatform-credentials
+  - name: azureServiceConnection
+    value: 'sc-azure-dataplatform-dr'
+  - name: secondaryStorageAccount
+    value: 'stgdataplatformwestus'
+  - name: secondaryKeyVault
+    value: 'kv-dr-westus-01'
+
+stages:
+  - stage: DeployToStandby
+    displayName: 'Deploy Artifacts to DR Standby Workspace'
+    jobs:
+      - job: RedeploySynapseWorkload
+        displayName: 'Synapse Workspace Deployment'
+        steps:
+          - checkout: self
+
+          - task: AzurePowerShell@5
+            displayName: 'Parameterize Linked Services for Secondary Region'
+            inputs:
+              azureSubscription: $(azureServiceConnection)
+              ScriptType: 'InlineScript'
+              azurePowerShellVersion: 'LatestVersion'
+              Inline: |
+                Write-Host "Updating linked service endpoints for Secondary Region (West US)..."
+                $lsPath = "artifacts/synapse/linkedService"
+                if (Test-Path $lsPath) {
+                  Get-ChildItem -Path $lsPath -Filter "*.json" | ForEach-Object {
+                    $content = Get-Content $_.FullName -Raw
+                    $updated = $content -replace "stgdataplatformeastus", "$(secondaryStorageAccount)"
+                    $updated = $updated -replace "kv-prod-eastus-01", "$(secondaryKeyVault)"
+                    Set-Content -Path $_.FullName -Value $updated -Encoding UTF8
+                    Write-Host "Parameter applied to: $($_.Name)"
+                  }
+                } else {
+                  Write-Host "No local linked services directory found; using repository defaults."
+                }
+
+          - task: SynapseWorkspaceDeployment@2
+            displayName: 'Deploy Synapse Artifacts to Secondary Workspace'
+            inputs:
+              operation: 'validateDeploy'
+              ArtifactsFolder: '$(System.DefaultWorkingDirectory)/artifacts/synapse'
+              AzureSubscription: $(azureServiceConnection)
+              ResourceGroupName: ${{ parameters.targetResourceGroup }}
+              TargetWorkspaceName: ${{ parameters.targetWorkspaceName }}
+              DeleteArtifactsNotInTemplate: false
+              DeployManagedPrivateEndpoints: false
+              FailOnMissingTemplate: false
+
+          - task: AzureCLI@2
+            displayName: 'Manage Trigger Activation States'
+            inputs:
+              azureSubscription: $(azureServiceConnection)
+              scriptType: 'ps'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                $pauseState = ${{ parameters.pauseTriggersInStandby }}
+                Write-Host "Checking Trigger States for workspace: ${{ parameters.targetWorkspaceName }}..."
+                if ($pauseState -eq $true) {
+                  Write-Host "Ensuring all triggers remain PAUSED in DR standby to prevent duplicate ETL schedules..."
+                  $triggers = az synapse trigger list --workspace-name "${{ parameters.targetWorkspaceName }}" --query "[].{name:name}" -o json | ConvertFrom-Json
+                  foreach ($t in $triggers) {
+                    Write-Host "Stopping trigger: $($t.name)"
+                    az synapse trigger stop --workspace-name "${{ parameters.targetWorkspaceName }}" --name $t.name
+                  }
+                } else {
+                  Write-Host "DISASTER FAILOVER ACTIVATED: Starting triggers in secondary workspace..."
+                  $triggers = az synapse trigger list --workspace-name "${{ parameters.targetWorkspaceName }}" --query "[].{name:name}" -o json | ConvertFrom-Json
+                  foreach ($t in $triggers) {
+                    Write-Host "Activating trigger: $($t.name)"
+                    az synapse trigger start --workspace-name "${{ parameters.targetWorkspaceName }}" --name $t.name
+                  }
+                }

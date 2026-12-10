@@ -1,0 +1,27 @@
+{
+  "metadata_version": "1.0.0",
+  "export_timestamp_utc": "2026-11-24T10:55:44.399830+00:00",
+  "source_workspace": "https://adb-7405607615321980.0.azuredatabricks.net",
+  "execution_mode": "LiveAzure",
+  "schedule_frequency": "Every 6 Hours (0 */6 * * *)",
+  "target_storage": {
+    "account": "stgdataplatformeastus",
+    "container": "dr-metadata-backups",
+    "base_path": "databricks/unity-catalog/"
+  },
+  "unity_catalog": {
+    "catalog_count": 0,
+    "catalogs": [],
+    "schemas_summary": [],
+    "tables_summary": [],
+    "grants_summary": []
+  },
+  "cluster_policies": {
+    "count": 0,
+    "policies": []
+  },
+  "jobs_workflows": {
+    "count": 0,
+    "jobs": []
+  }
+}

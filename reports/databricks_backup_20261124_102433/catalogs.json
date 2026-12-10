@@ -1,0 +1,628 @@
+[
+  {
+    "name": "corporate_dw",
+    "comment": "Enterprise production analytical data warehouse",
+    "owner": "account_admin_group",
+    "storage_root": "abfss://business-gold@stgdataplatformeastus.dfs.core.windows.net/catalogs/corporate_dw",
+    "metastore_id": "ms-eastus-001",
+    "grants": {
+      "securable_type": "catalog",
+      "full_name": "corporate_dw",
+      "privilege_assignments": [
+        {
+          "principal": "aad-group-data-platform-admins",
+          "privileges": [
+            "ALL_PRIVILEGES"
+          ]
+        },
+        {
+          "principal": "aad-group-bi-analysts",
+          "privileges": [
+            "SELECT",
+            "USE_CATALOG",
+            "USE_SCHEMA"
+          ]
+        }
+      ]
+    },
+    "schemas": [
+      {
+        "name": "silver",
+        "catalog_name": "corporate_dw",
+        "comment": "Curated conformed dimensional schemas",
+        "owner": "data_engineers",
+        "properties": {
+          "delta.autoOptimize.optimizeWrite": "true"
+        },
+        "grants": {
+          "securable_type": "schema",
+          "full_name": "corporate_dw.silver",
+          "privilege_assignments": [
+            {
+              "principal": "aad-group-data-platform-admins",
+              "privileges": [
+                "ALL_PRIVILEGES"
+              ]
+            },
+            {
+              "principal": "aad-group-bi-analysts",
+              "privileges": [
+                "SELECT",
+                "USE_CATALOG",
+                "USE_SCHEMA"
+              ]
+            }
+          ]
+        },
+        "tables": [
+          {
+            "name": "dim_customer",
+            "catalog_name": "corporate_dw",
+            "schema_name": "silver",
+            "table_type": "EXTERNAL",
+            "data_source_format": "DELTA",
+            "columns": [
+              {
+                "name": "customer_id",
+                "type_text": "string",
+                "nullable": false,
+                "comment": "Primary Surrogate Key"
+              },
+              {
+                "name": "company_name",
+                "type_text": "string",
+                "nullable": true
+              },
+              {
+                "name": "country",
+                "type_text": "string",
+                "nullable": true
+              },
+              {
+                "name": "updated_at",
+                "type_text": "timestamp",
+                "nullable": false
+              }
+            ],
+            "storage_location": "abfss://curated-silver@stgdataplatformeastus.dfs.core.windows.net/corporate_dw/silver/dim_customer",
+            "owner": "data_engineers",
+            "grants": {
+              "securable_type": "table",
+              "full_name": "corporate_dw.silver.dim_customer",
+              "privilege_assignments": [
+                {
+                  "principal": "aad-group-data-platform-admins",
+                  "privileges": [
+                    "ALL_PRIVILEGES"
+                  ]
+                },
+                {
+                  "principal": "aad-group-bi-analysts",
+                  "privileges": [
+                    "SELECT",
+                    "USE_CATALOG",
+                    "USE_SCHEMA"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "fact_daily_orders",
+            "catalog_name": "corporate_dw",
+            "schema_name": "silver",
+            "table_type": "EXTERNAL",
+            "data_source_format": "DELTA",
+            "partition_columns": [
+              "order_date"
+            ],
+            "columns": [
+              {
+                "name": "order_id",
+                "type_text": "string",
+                "nullable": false
+              },
+              {
+                "name": "customer_id",
+                "type_text": "string",
+                "nullable": false
+              },
+              {
+                "name": "order_date",
+                "type_text": "date",
+                "nullable": false
+              },
+              {
+                "name": "gross_amount",
+                "type_text": "decimal(18,2)",
+                "nullable": true
+              },
+              {
+                "name": "net_amount",
+                "type_text": "decimal(18,2)",
+                "nullable": true
+              }
+            ],
+            "storage_location": "abfss://business-gold@stgdataplatformeastus.dfs.core.windows.net/corporate_dw/silver/fact_daily_orders",
+            "owner": "data_engineers",
+            "grants": {
+              "securable_type": "table",
+              "full_name": "corporate_dw.silver.fact_daily_orders",
+              "privilege_assignments": [
+                {
+                  "principal": "aad-group-data-platform-admins",
+                  "privileges": [
+                    "ALL_PRIVILEGES"
+                  ]
+                },
+                {
+                  "principal": "aad-group-bi-analysts",
+                  "privileges": [
+                    "SELECT",
+                    "USE_CATALOG",
+                    "USE_SCHEMA"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold",
+        "catalog_name": "corporate_dw",
+        "comment": "Aggregated business metrics and BI reporting marts",
+        "owner": "bi_engineers",
+        "properties": {
+          "delta.autoOptimize.autoCompact": "true"
+        },
+        "grants": {
+          "securable_type": "schema",
+          "full_name": "corporate_dw.gold",
+          "privilege_assignments": [
+            {
+              "principal": "aad-group-data-platform-admins",
+              "privileges": [
+                "ALL_PRIVILEGES"
+              ]
+            },
+            {
+              "principal": "aad-group-bi-analysts",
+              "privileges": [
+                "SELECT",
+                "USE_CATALOG",
+                "USE_SCHEMA"
+              ]
+            }
+          ]
+        },
+        "tables": [
+          {
+            "name": "dim_customer",
+            "catalog_name": "corporate_dw",
+            "schema_name": "gold",
+            "table_type": "EXTERNAL",
+            "data_source_format": "DELTA",
+            "columns": [
+              {
+                "name": "customer_id",
+                "type_text": "string",
+                "nullable": false,
+                "comment": "Primary Surrogate Key"
+              },
+              {
+                "name": "company_name",
+                "type_text": "string",
+                "nullable": true
+              },
+              {
+                "name": "country",
+                "type_text": "string",
+                "nullable": true
+              },
+              {
+                "name": "updated_at",
+                "type_text": "timestamp",
+                "nullable": false
+              }
+            ],
+            "storage_location": "abfss://curated-silver@stgdataplatformeastus.dfs.core.windows.net/corporate_dw/gold/dim_customer",
+            "owner": "data_engineers",
+            "grants": {
+              "securable_type": "table",
+              "full_name": "corporate_dw.gold.dim_customer",
+              "privilege_assignments": [
+                {
+                  "principal": "aad-group-data-platform-admins",
+                  "privileges": [
+                    "ALL_PRIVILEGES"
+                  ]
+                },
+                {
+                  "principal": "aad-group-bi-analysts",
+                  "privileges": [
+                    "SELECT",
+                    "USE_CATALOG",
+                    "USE_SCHEMA"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "fact_daily_orders",
+            "catalog_name": "corporate_dw",
+            "schema_name": "gold",
+            "table_type": "EXTERNAL",
+            "data_source_format": "DELTA",
+            "partition_columns": [
+              "order_date"
+            ],
+            "columns": [
+              {
+                "name": "order_id",
+                "type_text": "string",
+                "nullable": false
+              },
+              {
+                "name": "customer_id",
+                "type_text": "string",
+                "nullable": false
+              },
+              {
+                "name": "order_date",
+                "type_text": "date",
+                "nullable": false
+              },
+              {
+                "name": "gross_amount",
+                "type_text": "decimal(18,2)",
+                "nullable": true
+              },
+              {
+                "name": "net_amount",
+                "type_text": "decimal(18,2)",
+                "nullable": true
+              }
+            ],
+            "storage_location": "abfss://business-gold@stgdataplatformeastus.dfs.core.windows.net/corporate_dw/gold/fact_daily_orders",
+            "owner": "data_engineers",
+            "grants": {
+              "securable_type": "table",
+              "full_name": "corporate_dw.gold.fact_daily_orders",
+              "privilege_assignments": [
+                {
+                  "principal": "aad-group-data-platform-admins",
+                  "privileges": [
+                    "ALL_PRIVILEGES"
+                  ]
+                },
+                {
+                  "principal": "aad-group-bi-analysts",
+                  "privileges": [
+                    "SELECT",
+                    "USE_CATALOG",
+                    "USE_SCHEMA"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "analytics_sandbox",
+    "comment": "Data science and exploratory analytical workspace",
+    "owner": "data_science_leads",
+    "storage_root": "abfss://curated-silver@stgdataplatformeastus.dfs.core.windows.net/catalogs/analytics_sandbox",
+    "metastore_id": "ms-eastus-001",
+    "grants": {
+      "securable_type": "catalog",
+      "full_name": "analytics_sandbox",
+      "privilege_assignments": [
+        {
+          "principal": "aad-group-data-platform-admins",
+          "privileges": [
+            "ALL_PRIVILEGES"
+          ]
+        },
+        {
+          "principal": "aad-group-bi-analysts",
+          "privileges": [
+            "SELECT",
+            "USE_CATALOG",
+            "USE_SCHEMA"
+          ]
+        }
+      ]
+    },
+    "schemas": [
+      {
+        "name": "silver",
+        "catalog_name": "analytics_sandbox",
+        "comment": "Curated conformed dimensional schemas",
+        "owner": "data_engineers",
+        "properties": {
+          "delta.autoOptimize.optimizeWrite": "true"
+        },
+        "grants": {
+          "securable_type": "schema",
+          "full_name": "analytics_sandbox.silver",
+          "privilege_assignments": [
+            {
+              "principal": "aad-group-data-platform-admins",
+              "privileges": [
+                "ALL_PRIVILEGES"
+              ]
+            },
+            {
+              "principal": "aad-group-bi-analysts",
+              "privileges": [
+                "SELECT",
+                "USE_CATALOG",
+                "USE_SCHEMA"
+              ]
+            }
+          ]
+        },
+        "tables": [
+          {
+            "name": "dim_customer",
+            "catalog_name": "analytics_sandbox",
+            "schema_name": "silver",
+            "table_type": "EXTERNAL",
+            "data_source_format": "DELTA",
+            "columns": [
+              {
+                "name": "customer_id",
+                "type_text": "string",
+                "nullable": false,
+                "comment": "Primary Surrogate Key"
+              },
+              {
+                "name": "company_name",
+                "type_text": "string",
+                "nullable": true
+              },
+              {
+                "name": "country",
+                "type_text": "string",
+                "nullable": true
+              },
+              {
+                "name": "updated_at",
+                "type_text": "timestamp",
+                "nullable": false
+              }
+            ],
+            "storage_location": "abfss://curated-silver@stgdataplatformeastus.dfs.core.windows.net/analytics_sandbox/silver/dim_customer",
+            "owner": "data_engineers",
+            "grants": {
+              "securable_type": "table",
+              "full_name": "analytics_sandbox.silver.dim_customer",
+              "privilege_assignments": [
+                {
+                  "principal": "aad-group-data-platform-admins",
+                  "privileges": [
+                    "ALL_PRIVILEGES"
+                  ]
+                },
+                {
+                  "principal": "aad-group-bi-analysts",
+                  "privileges": [
+                    "SELECT",
+                    "USE_CATALOG",
+                    "USE_SCHEMA"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "fact_daily_orders",
+            "catalog_name": "analytics_sandbox",
+            "schema_name": "silver",
+            "table_type": "EXTERNAL",
+            "data_source_format": "DELTA",
+            "partition_columns": [
+              "order_date"
+            ],
+            "columns": [
+              {
+                "name": "order_id",
+                "type_text": "string",
+                "nullable": false
+              },
+              {
+                "name": "customer_id",
+                "type_text": "string",
+                "nullable": false
+              },
+              {
+                "name": "order_date",
+                "type_text": "date",
+                "nullable": false
+              },
+              {
+                "name": "gross_amount",
+                "type_text": "decimal(18,2)",
+                "nullable": true
+              },
+              {
+                "name": "net_amount",
+                "type_text": "decimal(18,2)",
+                "nullable": true
+              }
+            ],
+            "storage_location": "abfss://business-gold@stgdataplatformeastus.dfs.core.windows.net/analytics_sandbox/silver/fact_daily_orders",
+            "owner": "data_engineers",
+            "grants": {
+              "securable_type": "table",
+              "full_name": "analytics_sandbox.silver.fact_daily_orders",
+              "privilege_assignments": [
+                {
+                  "principal": "aad-group-data-platform-admins",
+                  "privileges": [
+                    "ALL_PRIVILEGES"
+                  ]
+                },
+                {
+                  "principal": "aad-group-bi-analysts",
+                  "privileges": [
+                    "SELECT",
+                    "USE_CATALOG",
+                    "USE_SCHEMA"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold",
+        "catalog_name": "analytics_sandbox",
+        "comment": "Aggregated business metrics and BI reporting marts",
+        "owner": "bi_engineers",
+        "properties": {
+          "delta.autoOptimize.autoCompact": "true"
+        },
+        "grants": {
+          "securable_type": "schema",
+          "full_name": "analytics_sandbox.gold",
+          "privilege_assignments": [
+            {
+              "principal": "aad-group-data-platform-admins",
+              "privileges": [
+                "ALL_PRIVILEGES"
+              ]
+            },
+            {
+              "principal": "aad-group-bi-analysts",
+              "privileges": [
+                "SELECT",
+                "USE_CATALOG",
+                "USE_SCHEMA"
+              ]
+            }
+          ]
+        },
+        "tables": [
+          {
+            "name": "dim_customer",
+            "catalog_name": "analytics_sandbox",
+            "schema_name": "gold",
+            "table_type": "EXTERNAL",
+            "data_source_format": "DELTA",
+            "columns": [
+              {
+                "name": "customer_id",
+                "type_text": "string",
+                "nullable": false,
+                "comment": "Primary Surrogate Key"
+              },
+              {
+                "name": "company_name",
+                "type_text": "string",
+                "nullable": true
+              },
+              {
+                "name": "country",
+                "type_text": "string",
+                "nullable": true
+              },
+              {
+                "name": "updated_at",
+                "type_text": "timestamp",
+                "nullable": false
+              }
+            ],
+            "storage_location": "abfss://curated-silver@stgdataplatformeastus.dfs.core.windows.net/analytics_sandbox/gold/dim_customer",
+            "owner": "data_engineers",
+            "grants": {
+              "securable_type": "table",
+              "full_name": "analytics_sandbox.gold.dim_customer",
+              "privilege_assignments": [
+                {
+                  "principal": "aad-group-data-platform-admins",
+                  "privileges": [
+                    "ALL_PRIVILEGES"
+                  ]
+                },
+                {
+                  "principal": "aad-group-bi-analysts",
+                  "privileges": [
+                    "SELECT",
+                    "USE_CATALOG",
+                    "USE_SCHEMA"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "fact_daily_orders",
+            "catalog_name": "analytics_sandbox",
+            "schema_name": "gold",
+            "table_type": "EXTERNAL",
+            "data_source_format": "DELTA",
+            "partition_columns": [
+              "order_date"
+            ],
+            "columns": [
+              {
+                "name": "order_id",
+                "type_text": "string",
+                "nullable": false
+              },
+              {
+                "name": "customer_id",
+                "type_text": "string",
+                "nullable": false
+              },
+              {
+                "name": "order_date",
+                "type_text": "date",
+                "nullable": false
+              },
+              {
+                "name": "gross_amount",
+                "type_text": "decimal(18,2)",
+                "nullable": true
+              },
+              {
+                "name": "net_amount",
+                "type_text": "decimal(18,2)",
+                "nullable": true
+              }
+            ],
+            "storage_location": "abfss://business-gold@stgdataplatformeastus.dfs.core.windows.net/analytics_sandbox/gold/fact_daily_orders",
+            "owner": "data_engineers",
+            "grants": {
+              "securable_type": "table",
+              "full_name": "analytics_sandbox.gold.fact_daily_orders",
+              "privilege_assignments": [
+                {
+                  "principal": "aad-group-data-platform-admins",
+                  "privileges": [
+                    "ALL_PRIVILEGES"
+                  ]
+                },
+                {
+                  "principal": "aad-group-bi-analysts",
+                  "privileges": [
+                    "SELECT",
+                    "USE_CATALOG",
+                    "USE_SCHEMA"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

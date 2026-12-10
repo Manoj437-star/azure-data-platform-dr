@@ -1,0 +1,2980 @@
+[
+    {
+        "RunId":  "c3b726b4-3a5f-4a6e-8320-a1e99ffc916f",
+        "TimestampUtc":  "2026-11-23T20:02:11.8615629Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T17:50:11.8966865Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:32:11.8966865Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T17:50:12.0345478Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:32:12.0345478Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "e8e29a12-a6a0-4547-83df-db641419beb1",
+        "TimestampUtc":  "2026-11-23T20:04:23.0292203Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T17:52:23.0614244Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:34:23.0614244Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T17:52:23.1911509Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:34:23.1911509Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "0c8c87fc-a1fe-4e86-8a5a-204705282442",
+        "TimestampUtc":  "2026-11-23T20:05:28.0216046Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-22T17:35:28.0581070Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-22T17:35:28.0581070Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T17:53:28.2032509Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:35:28.2032509Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "8522cdb0-c0f9-4d2f-a231-f53eeaab6e02",
+        "TimestampUtc":  "2026-11-23T20:06:12.9028953Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T17:54:12.9413498Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:36:12.9413498Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T17:54:13.0663898Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:36:13.0663898Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "0a10ad0b-d6e5-4f23-b82f-d10d39771512",
+        "TimestampUtc":  "2026-11-23T20:07:07.2990476Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-22T17:37:07.3398232Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-22T17:37:07.3398232Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T17:55:07.4840571Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:37:07.4840571Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "7b6483e9-4ee1-43d4-b413-ae0270a2d97c",
+        "TimestampUtc":  "2026-11-23T20:28:51.7726641Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:16:51.8089633Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:58:51.8089633Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:16:51.9239970Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:58:51.9239970Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "c2daf6d5-7a55-43de-8529-993a42ab40e5",
+        "TimestampUtc":  "2026-11-23T20:28:54.7244460Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-22T17:58:54.7587538Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-22T17:58:54.7587538Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:16:54.8801682Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:58:54.8801682Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "90f604b1-6bb7-43f2-a66c-78f788cb98af",
+        "TimestampUtc":  "2026-11-23T20:30:52.6587196Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:18:52.6975941Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:00:52.6975941Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:18:52.8102271Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:00:52.8102271Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "ffca3347-009b-4920-a65a-6a90efe977f1",
+        "TimestampUtc":  "2026-11-23T20:30:55.6166961Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-22T18:00:55.6539239Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-22T18:00:55.6539239Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:18:55.7844080Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:00:55.7844080Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "2b2afa19-cf0d-431e-8424-2b6f3381c5a7",
+        "TimestampUtc":  "2026-11-23T20:41:56.7569551Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:29:56.7952715Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:11:56.7952715Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:29:56.9283019Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:11:56.9283019Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "5d0cded9-aca8-4640-98d2-2c60efcb2584",
+        "TimestampUtc":  "2026-11-23T20:46:22.1577045Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:34:22.1724892Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:16:22.1724892Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:34:22.2085660Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:16:22.2085660Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "f62ae33a-65ad-4a51-b00c-e6cc45aa2437",
+        "TimestampUtc":  "2026-11-23T20:46:23.1318778Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-22T18:16:23.1428777Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-22T18:16:23.1428777Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:34:23.1804833Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:16:23.1804833Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "43e61935-9ea6-4fd8-bfa5-ca645a5614af",
+        "TimestampUtc":  "2026-11-23T20:48:50.1479310Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:36:50.1506933Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:18:50.1506933Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:36:50.1846530Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:18:50.1846530Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "b56681ee-ad80-4c23-836b-14738418c9f9",
+        "TimestampUtc":  "2026-11-23T20:48:51.0795187Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-22T18:18:51.0995763Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-22T18:18:51.0995763Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-23T18:36:51.1389851Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T13:18:51.1389851Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "dcdfcf4c-4874-4fd8-a247-e5efcb02360c",
+        "TimestampUtc":  "2026-11-24T08:29:54.4411127Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:17:54.4580099Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T00:59:54.4580099Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:17:54.4934314Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T00:59:54.4934314Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "9d3c959b-c25a-4379-bdce-227a73ca52a8",
+        "TimestampUtc":  "2026-11-24T08:29:55.4439270Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T05:59:55.4477521Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T05:59:55.4477521Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:17:55.4916297Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T00:59:55.4916297Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "8b696695-da47-4d8d-a244-72d4d12cacfc",
+        "TimestampUtc":  "2026-11-24T08:31:55.3179165Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:19:55.3279389Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:01:55.3279389Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:19:55.3593754Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:01:55.3593754Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "3160f468-605e-4374-be49-95833b15da5e",
+        "TimestampUtc":  "2026-11-24T08:31:56.2654772Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:01:56.2759313Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:01:56.2759313Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:19:56.3086335Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:01:56.3086335Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "1c756d10-f841-40f3-8b8a-8e7d93843fb7",
+        "TimestampUtc":  "2026-11-24T08:37:19.8274367Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:25:19.8325495Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:07:19.8325495Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:25:19.8727682Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:07:19.8727682Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "9d83f9d3-8f33-4e17-9cfe-9918c58a66a5",
+        "TimestampUtc":  "2026-11-24T08:37:20.8179366Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:07:20.8179366Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:07:20.8179366Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:25:20.8656399Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:07:20.8656399Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "8dc4e382-6b3e-4e55-a143-0979c8a5b851",
+        "TimestampUtc":  "2026-11-24T08:38:28.4022598Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:26:28.4162224Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:08:28.4162224Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:26:28.4503913Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:08:28.4503913Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "0283610f-a881-48d8-9998-a570a4ec6b37",
+        "TimestampUtc":  "2026-11-24T08:38:29.3966962Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:08:29.4097840Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:08:29.4097840Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:26:29.4479050Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:08:29.4479050Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "9781e868-ce80-4e73-aef0-8725188b073e",
+        "TimestampUtc":  "2026-11-24T08:56:50.1821457Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:44:50.1921167Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:26:50.1921167Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:44:50.2161879Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:26:50.2161879Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "a68ee2d6-a74f-4970-9cf3-f0d5bf5f1d77",
+        "TimestampUtc":  "2026-11-24T08:56:51.1462247Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:26:51.1598866Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:26:51.1598866Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:44:51.1908145Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:26:51.1908145Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "d673aade-be62-44a0-a369-de284eb9732b",
+        "TimestampUtc":  "2026-11-24T08:58:00.4384731Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:46:00.4502590Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:28:00.4502590Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:46:00.4979269Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:28:00.4979269Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "a58406e1-ece6-4346-952d-a9de7eb76e11",
+        "TimestampUtc":  "2026-11-24T08:58:01.4667134Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:28:01.4737170Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:28:01.4737170Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:46:01.5207977Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:28:01.5207977Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "be8ba4be-bd4c-4b9d-a977-678be9168081",
+        "TimestampUtc":  "2026-11-24T09:00:49.3624174Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:48:49.3787677Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:30:49.3787677Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:48:49.4199263Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:30:49.4199263Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "2cfe0d3e-88f4-4afd-bb1c-0ff0d6e6c7d8",
+        "TimestampUtc":  "2026-11-24T09:00:50.3432077Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:30:50.3562687Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:30:50.3562687Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:48:50.3801283Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:30:50.3801283Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "948f6ada-b7cf-4ebc-aee5-f0c6d0e7a1f4",
+        "TimestampUtc":  "2026-11-24T09:11:09.8832662Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:59:09.9032731Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:41:09.9032731Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:59:09.9395269Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:41:09.9395269Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "3daabbcf-092e-4540-a8b0-061561675a73",
+        "TimestampUtc":  "2026-11-24T09:11:10.8498608Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:41:10.8648539Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:41:10.8648539Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T06:59:10.8977509Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:41:10.8977509Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "367993d2-708a-4a2f-ad14-b68d42fe5645",
+        "TimestampUtc":  "2026-11-24T09:19:24.8073202Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:07:24.8277280Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:49:24.8277280Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:07:24.8754649Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:49:24.8754649Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "875d1397-9b08-478b-8af7-83408bd6fe25",
+        "TimestampUtc":  "2026-11-24T09:19:25.9059571Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:49:25.9189033Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:49:25.9189033Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:07:25.9589604Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:49:25.9589604Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "6e072a1e-8c12-422d-b510-0c6fe0718696",
+        "TimestampUtc":  "2026-11-24T09:26:27.0840959Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:14:27.1002489Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:56:27.1002489Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:14:27.1420744Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:56:27.1420744Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "3859a39b-4058-4984-9d0b-ca8d94befa40",
+        "TimestampUtc":  "2026-11-24T09:26:28.1489033Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T06:56:28.1571500Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T06:56:28.1571500Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:14:28.2087560Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T01:56:28.2087560Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "b775443c-0c08-4436-81c7-6144414d1fc3",
+        "TimestampUtc":  "2026-11-24T09:55:41.6592195Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:43:41.6753319Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:25:41.6753319Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:43:41.7087977Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:25:41.7087977Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "4b15748f-6262-4eb4-8137-0a89cb70f713",
+        "TimestampUtc":  "2026-11-24T09:55:42.6330710Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T07:25:42.6431921Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T07:25:42.6431921Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T07:43:42.6871493Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:25:42.6871493Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "2f482c70-ae27-42a6-8747-bc88e09db339",
+        "TimestampUtc":  "2026-11-24T10:23:07.9591817Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:11:07.9750721Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:53:07.9750721Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:11:08.0138582Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:53:08.0138582Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "db1a8679-dd96-4110-abeb-e1daa9e92e65",
+        "TimestampUtc":  "2026-11-24T10:23:08.9156176Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T07:53:08.9328632Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T07:53:08.9328632Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:11:08.9655868Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:53:08.9655868Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "c753d824-8e15-42f5-ad67-26b716f4c548",
+        "TimestampUtc":  "2026-11-24T10:24:32.4273282Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:12:32.4430543Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:54:32.4430543Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:12:32.4749712Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:54:32.4749712Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "2533698a-981a-4d2f-9250-374eeef145c3",
+        "TimestampUtc":  "2026-11-24T10:24:33.3804163Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T07:54:33.3804163Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T07:54:33.3804163Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:12:33.4272800Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T02:54:33.4272800Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "9f0b4c04-527f-440b-bf48-93d46ef15481",
+        "TimestampUtc":  "2026-11-24T10:34:31.5947094Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:22:31.6048508Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:04:31.6048508Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:22:31.6324717Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:04:31.6324717Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "ffe095bb-e1af-49b3-99d7-4a2ba488ac80",
+        "TimestampUtc":  "2026-11-24T10:34:32.5490946Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T08:04:32.5733446Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T08:04:32.5733446Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:22:32.6170233Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:04:32.6170233Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "e47e4846-7ac1-44c8-a9bc-2d76b67e8ac3",
+        "TimestampUtc":  "2026-11-24T10:43:02.5853189Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:31:02.5922963Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:13:02.5922963Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:31:02.6279780Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:13:02.6279780Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "e37fc300-abe2-4031-b207-79dff5d1077a",
+        "TimestampUtc":  "2026-11-24T10:43:03.5561595Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T08:13:03.5674424Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T08:13:03.5674424Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:31:03.6035847Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:13:03.6035847Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "31489206-943d-492b-8323-12b4438dee91",
+        "TimestampUtc":  "2026-11-24T10:51:31.7560636Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:39:31.7744235Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:21:31.7744235Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:39:31.8131848Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:21:31.8131848Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "5b24fad9-2fc8-48a8-a158-1ae77b811473",
+        "TimestampUtc":  "2026-11-24T10:51:32.7260469Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T08:21:32.7514247Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T08:21:32.7514247Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:39:32.7818078Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:21:32.7818078Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "590a8637-77b0-4ea3-b8e7-b194f2519779",
+        "TimestampUtc":  "2026-11-24T11:04:53.3561387Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:52:53.3680614Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:34:53.3680614Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:52:53.4063108Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:34:53.4063108Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "4f7aaace-16b8-44a3-af3b-5457cf1673f1",
+        "TimestampUtc":  "2026-11-24T11:05:01.9670414Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-24T07:35:01.9781141Z",
+                            "LatestRestorePointAgeHours":  3.5,
+                            "AvailableRestorePointsCount":  1,
+                            "IntervalsBetweenSnapshotsHours":  [
+
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:05:01.9781141Z",
+                            "GeoBackupAgeHours":  5,
+                            "BreachReasons":  [
+                                                  "Retention buffer depleted: only 1 restore point(s) available (minimum 3 required)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:53:02.0124161Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:35:02.0124161Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "e7b47f80-978c-4242-96e2-b34254c11c57",
+        "TimestampUtc":  "2026-11-24T11:05:09.1857824Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T08:35:09.1959290Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T08:35:09.1959290Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:53:09.2374731Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:35:09.2374731Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "ca6e37bb-b1bc-4dd7-9720-89ef7a190c35",
+        "TimestampUtc":  "2026-11-24T11:05:30.5736278Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T08:35:30.5858234Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T08:35:30.5858234Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T08:53:30.6241624Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:35:30.6241624Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "252970f2-3195-481c-897a-7aff442c4f69",
+        "TimestampUtc":  "2026-11-24T11:13:08.4019250Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T09:01:08.4150571Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:43:08.4150571Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T09:01:08.4423190Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:43:08.4423190Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "1bb1f542-8e26-4f4a-a988-54aac361050c",
+        "TimestampUtc":  "2026-11-24T11:13:09.3759174Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T08:43:09.3808175Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T08:43:09.3808175Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T09:01:09.4220991Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T03:43:09.4220991Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "34ec73a4-e690-4fd7-941a-4e3fce049108",
+        "TimestampUtc":  "2026-11-24T13:23:44.8840555Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  null,
+                            "LatestRestorePointAgeHours":  "INVALID",
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T05:53:44.9003953Z",
+                            "GeoBackupAgeHours":  "N/A",
+                            "BreachReasons":  [
+                                                  "Invalid or malformed restore point creation timestamp: \u0027CORRUPT_TIMESTAMP_NOT_A_VALID_DATE\u0027"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:11:44.9290893Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T05:53:44.9290893Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "3e2d701a-2636-4d09-90e8-b0b73eab686b",
+        "TimestampUtc":  "2026-11-24T13:32:17.3647585Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:20:17.3839868Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:02:17.3839868Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:20:17.4537000Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:02:17.4537000Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "8e6a17b6-0f0f-475d-8a98-e63e2b518b42",
+        "TimestampUtc":  "2026-11-24T13:32:18.8540042Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T11:02:18.8759630Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T11:02:18.8759630Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:20:18.9368797Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:02:18.9368797Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "f0eb1566-776d-4861-8a11-c51ed2867489",
+        "TimestampUtc":  "2026-11-24T13:47:41.4515946Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:35:41.4621795Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:17:41.4621795Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:35:41.5096699Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:17:41.5096699Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "8d12f391-6c24-4882-bbc6-b1eb161b936a",
+        "TimestampUtc":  "2026-11-24T13:47:42.5318951Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T11:17:42.5476630Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T11:17:42.5476630Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:35:42.5916522Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:17:42.5916522Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "4696cf7d-76ff-48f5-a92b-56a480de21a8",
+        "TimestampUtc":  "2026-11-24T13:50:04.7756951Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:38:04.7861809Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:20:04.7861809Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:38:04.8323261Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:20:04.8323261Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "a6833e1c-63e9-4932-a11b-61cfc73912cf",
+        "TimestampUtc":  "2026-11-24T13:50:05.8712624Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T11:20:05.8809267Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T11:20:05.8809267Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:38:05.9212470Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:20:05.9212470Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "ce777680-d117-4eab-8ea1-a2771a569806",
+        "TimestampUtc":  "2026-11-24T14:06:05.2253330Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:54:05.2418317Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:36:05.2418317Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:54:05.3109827Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:36:05.3109827Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "8cf7e4f2-1ba2-4fab-8270-de42adc0739f",
+        "TimestampUtc":  "2026-11-24T14:06:06.7384157Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T11:36:06.7600342Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T11:36:06.7600342Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:54:06.8269044Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:36:06.8269044Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "ba8c01ca-b379-4491-b85a-2c2659e7a113",
+        "TimestampUtc":  "2026-11-24T14:09:10.0169866Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:57:10.0426816Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:39:10.0426816Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:57:10.1182147Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:39:10.1182147Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "432cdfae-6e96-4be1-a147-8ecfea21a998",
+        "TimestampUtc":  "2026-11-24T14:09:11.4435719Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T11:39:11.4632356Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T11:39:11.4632356Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T11:57:11.5284961Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:39:11.5284961Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "c6933899-1c65-4bdb-ba72-f2e29c6b47e2",
+        "TimestampUtc":  "2026-11-24T14:18:21.6732740Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T12:06:21.6953016Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:48:21.6953016Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T12:06:21.7412518Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:48:21.7412518Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "f3e54005-5a48-4a13-8745-17c5fd4b6c77",
+        "TimestampUtc":  "2026-11-24T14:18:22.9473946Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T11:48:22.9642773Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T11:48:22.9642773Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T12:06:23.0348670Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T06:48:23.0348670Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "742c3435-97f3-4545-a799-3be50a06fa9d",
+        "TimestampUtc":  "2026-11-24T14:34:37.9643955Z",
+        "OverallStatus":  "PASS",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T12:22:37.9772860Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T07:04:37.9772860Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T12:22:38.0387970Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T07:04:38.0387970Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    },
+    {
+        "RunId":  "bf02638c-e83e-4084-a3d0-ece55ad31fed",
+        "TimestampUtc":  "2026-11-24T14:34:39.3739954Z",
+        "OverallStatus":  "FAIL",
+        "PoolCount":  2,
+        "Results":  [
+                        {
+                            "PoolName":  "sqldw_prod",
+                            "Sku":  "DW1000c",
+                            "Status":  "FAIL",
+                            "LatestRestorePointUtc":  "2026-11-23T12:04:39.3990010Z",
+                            "LatestRestorePointAgeHours":  26.5,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   8,
+                                                                   8
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-23T12:04:39.3990010Z",
+                            "GeoBackupAgeHours":  26.5,
+                            "BreachReasons":  [
+                                                  "Latest restore point age (26.5h) exceeds maximum allowed delay (10h)",
+                                                  "Geo-backup snapshot age (26.5h) exceeds paired-region replication SLA (26h)"
+                                              ]
+                        },
+                        {
+                            "PoolName":  "sqldw_datamart",
+                            "Sku":  "DW500c",
+                            "Status":  "PASS",
+                            "LatestRestorePointUtc":  "2026-11-24T12:22:39.4867950Z",
+                            "LatestRestorePointAgeHours":  2.2,
+                            "AvailableRestorePointsCount":  3,
+                            "IntervalsBetweenSnapshotsHours":  [
+                                                                   7.9,
+                                                                   8.2
+                                                               ],
+                            "GeoBackupAvailable":  true,
+                            "LastGeoBackupDateUtc":  "2026-11-24T07:04:39.4867950Z",
+                            "GeoBackupAgeHours":  7.5,
+                            "BreachReasons":  [
+
+                                              ]
+                        }
+                    ]
+    }
+]

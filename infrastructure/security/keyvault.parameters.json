@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "vaultName": {
+      "value": "kv-prod-eastus-01"
+    },
+    "skuName": {
+      "value": "standard"
+    },
+    "enableRbacAuthorization": {
+      "value": true
+    },
+    "softDeleteRetentionInDays": {
+      "value": 90
+    },
+    "enablePurgeProtection": {
+      "value": true
+    },
+    "tags": {
+      "value": {
+        "Environment": "Production",
+        "Workload": "DisasterRecovery",
+        "ManagedBy": "DevOps",
+        "CostCenter": "DataPlatform"
+      }
+    }
+  }
+}
